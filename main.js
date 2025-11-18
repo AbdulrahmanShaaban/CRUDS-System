@@ -54,29 +54,28 @@ submit.onclick = function(){
         && price.value != '' 
         && category.value !=''
         && newPro.count < 100 ){
+
         if(mood === 'create'){
             if(newPro.count > 1){
-                for(let i = 0; i < newPro.count;i++){
+                for(let i = 0; i < newPro.count; i++){
                     dataPro.push(newPro);
                 }
-                }else{
-                    dataPro.push(newPro);
-                }
-            clearData();
-
-    }else{
-        dataPro[tmp] = newPro;
-        mood = 'create';
-        submit.innerHTML = 'Create';
-        count.style.display = 'block';
+            }else{
+                dataPro.push(newPro);
+            }
+        } else {
+            dataPro[tmp] = newPro;
+            mood = 'create';
+            submit.innerHTML = 'Create';
+            count.style.display = 'block';
+        }
     }
-    }
-
+    clearData();
     // save localstorage
 
-    localStorage.setItem('product',    JSON.stringify(dataPro)    )
+    localStorage.setItem('product',    JSON.stringify(dataPro)    );
 
-    showData()
+    showData();
 }
 
 
