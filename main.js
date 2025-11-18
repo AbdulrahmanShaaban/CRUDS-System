@@ -61,8 +61,8 @@ submit.onclick = function(){
                 }
                 }else{
                     dataPro.push(newPro);
-                clearData()
                 }
+            clearData();
 
     }else{
         dataPro[tmp] = newPro;
